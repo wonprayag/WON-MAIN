@@ -1,0 +1,93 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="ssClip">
+      <rect width="1200" height="1200"/>
+    </clipPath>
+    <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00B8FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00B8FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#ssClip)">
+    <!-- High-contrast Split Composition: Top cool-white (#EBF0F5), Bottom obsidian (#0B0D12) -->
+    <rect width="1200" height="1200" fill="#0B0D12"/>
+    <rect width="1200" height="540" fill="#EBF0F5"/>
+
+    <!-- Fine technical crosshairs on top panel -->
+    <g stroke="#CBD3DF" stroke-width="1.5">
+      <line x1="86" y1="200" x2="1114" y2="200" stroke-dasharray="6 10"/>
+      <line x1="600" y1="60" x2="600" y2="540" stroke-dasharray="6 10"/>
+    </g>
+
+    <!-- Corner reticle marks -->
+    <g stroke="#0B0D12" stroke-width="3" fill="none">
+      <path d="M86 112V86H112"/>
+      <path d="M1114 112V86H1088"/>
+    </g>
+
+    <!-- Top metadata -->
+    <text x="132" y="106" fill="#0B0D12" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="2">SYS // ANTI-CHEAT</text>
+    <g transform="translate(918, 78)">
+      <rect width="160" height="40" rx="20" fill="#0B0D12"/>
+      <circle cx="24" cy="20" r="5" fill="#34D399"/>
+      <text x="40" y="26" fill="#FFFFFF" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" font-weight="700">ARMED</text>
+    </g>
+
+    <!-- Geometric Vector Shark-Fin / Shield Emblem -->
+    <g transform="translate(810, 210)">
+      <circle cx="145" cy="145" r="142" fill="#0B0D12"/>
+      <circle cx="145" cy="145" r="118" stroke="#00B8FF" stroke-width="2" stroke-dasharray="10 8" opacity="0.6"/>
+      <!-- Angular shark fin silhouette -->
+      <path d="M98 206C106 146 132 94 176 72C168 118 178 156 208 206H98Z" fill="#00B8FF"/>
+      <path d="M138 206C144 170 156 140 176 122" stroke="#0B0D12" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bold Wordmark on crisp light panel -->
+    <text x="86" y="346" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="128" font-weight="800" letter-spacing="-5">SysShark</text>
+    <text x="90" y="406" fill="#5B6472" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="500">Real-time anti-cheat detection for games</text>
+
+    <!-- Precision Cyan Divider Line -->
+    <rect x="0" y="536" width="1200" height="8" fill="#00B8FF"/>
+
+    <!-- Bottom Obsidian Telemetry Console -->
+    <g transform="translate(86, 610)">
+      <!-- Left Integrity Readout -->
+      <rect width="318" height="214" rx="22" fill="#12161F" stroke="#1E2430" stroke-width="2"/>
+      <text x="30" y="48" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.6">INTEGRITY</text>
+      <text x="30" y="130" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800">99.9<tspan fill="#00B8FF" font-size="38">%</tspan></text>
+      <text x="30" y="176" fill="#34D399" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" font-weight="700">● CLEAN RUNTIME</text>
+
+      <!-- Middle Detection Readout -->
+      <rect x="355" y="0" width="318" height="214" rx="22" fill="#12161F" stroke="#1E2430" stroke-width="2"/>
+      <text x="385" y="48" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.6">OVERHEAD</text>
+      <text x="385" y="130" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800">&lt;1<tspan fill="#00B8FF" font-size="38">%</tspan></text>
+      <text x="385" y="176" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" font-weight="600">ZERO FPS DROP</text>
+
+      <!-- Right Engine Readout -->
+      <rect x="710" y="0" width="318" height="214" rx="22" fill="#12161F" stroke="#1E2430" stroke-width="2"/>
+      <text x="740" y="48" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.6">SCAN MODE</text>
+      <text x="740" y="130" fill="#00B8FF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800">ACTIVE</text>
+      <text x="740" y="176" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" font-weight="600">MEMORY &amp; PROCESS</text>
+    </g>
+
+    <!-- Live Waveform Telemetry Panel -->
+    <g transform="translate(86, 860)">
+      <rect width="1028" height="206" rx="22" fill="#12161F" stroke="#1E2430" stroke-width="2"/>
+      <g stroke="#1E2430" stroke-width="1">
+        <line x1="0" y1="52" x2="1028" y2="52"/>
+        <line x1="0" y1="104" x2="1028" y2="104"/>
+        <line x1="0" y1="156" x2="1028" y2="156"/>
+      </g>
+      <path d="M24 148 L96 144 L152 122 L212 138 L272 88 L334 114 L394 128 L462 72 L528 112 L592 134 L658 92 L724 120 L788 54 L852 108 L924 118 L1004 82 L1004 196 L24 196 Z" fill="url(#waveFill)"/>
+      <path d="M24 148 L96 144 L152 122 L212 138 L272 88 L334 114 L394 128 L462 72 L528 112 L592 134 L658 92 L724 120 L788 54 L852 108 L924 118 L1004 82" stroke="#00B8FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="788" cy="54" r="9" fill="#0B0D12" stroke="#00B8FF" stroke-width="4"/>
+      <text x="34" y="36" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.4">HEURISTIC SIGNAL STREAM</text>
+      <text x="994" y="36" text-anchor="end" fill="#34D399" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13" font-weight="700">0 THREATS</text>
+    </g>
+
+    <!-- Bottom signature -->
+    <text x="86" y="1142" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">WON ORIGINALS</text>
+    <text x="1114" y="1142" text-anchor="end" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">04 / SECURITY</text>
+  </g>
+</svg>

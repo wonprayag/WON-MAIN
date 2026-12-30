@@ -1,0 +1,30 @@
+{
+  "extractedAt": "2026-12-28T07:15:31.144Z",
+  "sourceUrl": "https://www.wonoriginals.com/en",
+  "extremeMode": true,
+  "pagesExtracted": 1,
+  "totalFiles": 252,
+  "totalSizeBytes": 59580951,
+  "failedAssets": 5,
+  "retriedAssets": 2,
+  "technologies": [
+    {
+      "name": "Google Analytics",
+      "category": "Analytics",
+      "confidence": "high"
+    },
+    {
+      "name": "Google Tag Manager",
+      "category": "Analytics",
+      "confidence": "high"
+    }
+  ],
+  "assetBreakdown": {
+    "css": 4,
+    "js": 5,
+    "images": 219,
+    "fonts": 9,
+    "video": 12,
+    "other": 3
+  }
+}

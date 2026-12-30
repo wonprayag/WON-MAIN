@@ -1,0 +1,70 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="txClip">
+      <rect width="1200" height="1200"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#txClip)">
+    <!-- Crisp Cool-White editorial poster (#F5F7FA) -->
+    <rect width="1200" height="1200" fill="#F5F7FA"/>
+
+    <!-- Oversized structural obsidian geometric block -->
+    <path d="M560 0H1200V680L880 680L560 360V0Z" fill="#0B0D12"/>
+
+    <!-- Sharp Cyan esports chevron accent -->
+    <polygon points="560,360 720,360 1040,680 880,680" fill="#00B8FF"/>
+    <polygon points="780,360 850,360 1170,680 1100,680" fill="#00B8FF" opacity="0.28"/>
+
+    <!-- Huge geometric TX monogram inside obsidian block -->
+    <text x="890" y="302" text-anchor="middle" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="250" font-weight="900" letter-spacing="-14">TX</text>
+
+    <!-- Top-left badge -->
+    <g transform="translate(86, 86)">
+      <rect width="204" height="44" rx="22" fill="#0B0D12"/>
+      <circle cx="24" cy="22" r="5" fill="#00B8FF"/>
+      <text x="40" y="28" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">BRAND &amp; WEB</text>
+    </g>
+
+    <!-- Brand Identity Starburst -->
+    <g transform="translate(152, 276) scale(1.65)">
+      <path d="M0 -34L6.8 -12.6L26.2 -22.2L14.5 -3.8L34 4.8L12.6 10.6L19.4 30.8L1.2 17.8L-13.2 33L-11.2 11.4L-32 4.6L-13.8 -5.4L-24.2 -24.4L-4.2 -13.2Z" fill="#00B8FF"/>
+    </g>
+
+    <!-- Editorial Title Lockup -->
+    <text x="86" y="618" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="144" font-weight="900" letter-spacing="-6">TRIBEX</text>
+    <text x="90" y="692" fill="#00B8FF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="10">ESPORTS</text>
+
+    <line x1="86" y1="744" x2="1114" y2="744" stroke="#DCE2EB" stroke-width="2"/>
+
+    <!-- Brand System Showcase Cards (Palette + Typography + Spec) -->
+    <g transform="translate(86, 786)">
+      <!-- Swatch 1: Obsidian -->
+      <rect width="236" height="260" rx="22" fill="#0B0D12"/>
+      <text x="26" y="198" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Obsidian</text>
+      <text x="26" y="226" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14">#0B0D12</text>
+
+      <!-- Swatch 2: Electric Cyan -->
+      <rect x="264" width="236" height="260" rx="22" fill="#00B8FF"/>
+      <text x="290" y="198" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="800">Electric Cyan</text>
+      <text x="290" y="226" fill="#0B0D12" opacity="0.72" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14">#00B8FF</text>
+
+      <!-- Swatch 3: Cool White -->
+      <rect x="528" width="236" height="260" rx="22" fill="#FFFFFF" stroke="#DCE2EB" stroke-width="2"/>
+      <text x="554" y="198" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Cool White</text>
+      <text x="554" y="226" fill="#5B6472" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14">#F5F7FA</text>
+
+      <!-- Spec Card -->
+      <rect x="792" width="236" height="260" rx="22" fill="#EBF0F5" stroke="#DCE2EB" stroke-width="2"/>
+      <text x="818" y="64" fill="#5B6472" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">DELIVERABLES</text>
+      <text x="818" y="114" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Brand Website</text>
+      <text x="818" y="148" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Visual System</text>
+      <text x="818" y="182" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Social Kits</text>
+      <text x="818" y="216" fill="#008FD6" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Fast &amp; Mobile</text>
+    </g>
+
+    <!-- Bottom signature -->
+    <text x="86" y="1142" fill="#5B6472" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">WON ORIGINALS</text>
+    <text x="1114" y="1142" text-anchor="end" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">05 / ESPORTS</text>
+  </g>
+</svg>

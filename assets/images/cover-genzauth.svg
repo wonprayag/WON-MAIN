@@ -1,0 +1,122 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gClip">
+      <rect width="1200" height="1200"/>
+    </clipPath>
+    <linearGradient id="cyanBg" x1="0" y1="0" x2="1200" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C4FF"/>
+      <stop offset="100%" stop-color="#009DE0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="32" stdDeviation="34" flood-color="#0B0D12" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#gClip)">
+    <!-- Bold Electric Cyan canvas (#00B8FF) — signature Won Originals pop -->
+    <rect width="1200" height="1200" fill="url(#cyanBg)"/>
+
+    <!-- Clean geometric dot matrix -->
+    <g fill="#0B0D12" opacity="0.11">
+      <circle cx="96" cy="96" r="3"/><circle cx="168" cy="96" r="3"/><circle cx="240" cy="96" r="3"/><circle cx="312" cy="96" r="3"/><circle cx="384" cy="96" r="3"/><circle cx="456" cy="96" r="3"/><circle cx="528" cy="96" r="3"/><circle cx="600" cy="96" r="3"/><circle cx="672" cy="96" r="3"/><circle cx="744" cy="96" r="3"/><circle cx="816" cy="96" r="3"/><circle cx="888" cy="96" r="3"/><circle cx="960" cy="96" r="3"/><circle cx="1032" cy="96" r="3"/><circle cx="1104" cy="96" r="3"/>
+      <circle cx="96" cy="1104" r="3"/><circle cx="168" cy="1104" r="3"/><circle cx="240" cy="1104" r="3"/><circle cx="312" cy="1104" r="3"/><circle cx="384" cy="1104" r="3"/><circle cx="456" cy="1104" r="3"/><circle cx="528" cy="1104" r="3"/><circle cx="600" cy="1104" r="3"/><circle cx="672" cy="1104" r="3"/><circle cx="744" cy="1104" r="3"/><circle cx="816" cy="1104" r="3"/><circle cx="888" cy="1104" r="3"/><circle cx="960" cy="1104" r="3"/><circle cx="1032" cy="1104" r="3"/><circle cx="1104" cy="1104" r="3"/>
+    </g>
+
+    <!-- Oversized architectural ring -->
+    <circle cx="1040" cy="1030" r="360" stroke="#0B0D12" stroke-width="2" opacity="0.14"/>
+    <circle cx="1040" cy="1030" r="250" stroke="#0B0D12" stroke-width="2" opacity="0.14"/>
+
+    <!-- Top bar -->
+    <g transform="translate(86, 86)">
+      <rect width="234" height="44" rx="22" fill="#0B0D12"/>
+      <text x="117" y="28" text-anchor="middle" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">DEVELOPER TOOL</text>
+    </g>
+    <text x="1114" y="114" text-anchor="end" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">AUTH SDK</text>
+
+    <!-- Giant editorial wordmark -->
+    <text x="86" y="252" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="122" font-weight="800" letter-spacing="-5">Genzauth</text>
+    <text x="88" y="302" fill="#0B0D12" opacity="0.72" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.4">Authentication made easy for developers</text>
+
+    <!-- Floating Obsidian Auth Card -->
+    <g transform="translate(154, 372)" filter="url(#cardShadow)">
+      <rect width="892" height="580" rx="34" fill="#0B0D12"/>
+      <rect x="1.5" y="1.5" width="889" height="577" rx="32.5" stroke="#1E2430" stroke-width="3"/>
+
+      <!-- Left column: Sign in card -->
+      <g transform="translate(56, 56)">
+        <!-- Shield icon mark -->
+        <rect width="58" height="58" rx="16" fill="#171C27" stroke="#262E3F" stroke-width="1.5"/>
+        <path d="M29 14L42 19.5V29C42 37.5 36.2 44.2 29 46.5C21.8 44.2 16 37.5 16 29V19.5L29 14Z" stroke="#00B8FF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M23.5 29.5L27.5 33.5L35 25.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <text x="0" y="114" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.8">Sign in securely</text>
+        <text x="0" y="146" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="400">Zero boilerplate. Drop-in sessions.</text>
+
+        <!-- Email input -->
+        <text x="0" y="196" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">EMAIL</text>
+        <rect y="208" width="368" height="54" rx="14" fill="#12161F" stroke="#262E3F" stroke-width="1.5"/>
+        <text x="20" y="241" fill="#FFFFFF" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">dev@yourapp.io</text>
+
+        <!-- Token / password input -->
+        <text x="0" y="298" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">PASSKEY / PASSWORD</text>
+        <rect y="310" width="368" height="54" rx="14" fill="#12161F" stroke="#00B8FF" stroke-width="2"/>
+        <g fill="#FFFFFF">
+          <circle cx="26" cy="337" r="4.5"/><circle cx="46" cy="337" r="4.5"/><circle cx="66" cy="337" r="4.5"/><circle cx="86" cy="337" r="4.5"/><circle cx="106" cy="337" r="4.5"/><circle cx="126" cy="337" r="4.5"/><circle cx="146" cy="337" r="4.5"/><circle cx="166" cy="337" r="4.5"/>
+        </g>
+        <rect x="292" y="324" width="60" height="26" rx="13" fill="#00B8FF" opacity="0.18"/>
+        <text x="322" y="341" text-anchor="middle" fill="#00B8FF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700">2FA</text>
+
+        <!-- Primary CTA button -->
+        <rect y="394" width="368" height="58" rx="29" fill="#00B8FF"/>
+        <text x="184" y="429" text-anchor="middle" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="800">Continue →</text>
+      </g>
+
+      <!-- Divider -->
+      <line x1="470" y1="56" x2="470" y2="524" stroke="#1E2430" stroke-width="2"/>
+
+      <!-- Right column: Clean Code Snippet -->
+      <g transform="translate(510, 56)">
+        <rect width="326" height="468" rx="20" fill="#12161F" stroke="#1E2430" stroke-width="1.5"/>
+        <!-- Code window dots -->
+        <circle cx="28" cy="30" r="5.5" fill="#2A3242"/>
+        <circle cx="48" cy="30" r="5.5" fill="#2A3242"/>
+        <circle cx="68" cy="30" r="5.5" fill="#00B8FF"/>
+        <text x="298" y="35" text-anchor="end" fill="#687387" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13">auth.ts</text>
+        <line x1="0" y1="56" x2="326" y2="56" stroke="#1E2430" stroke-width="1.5"/>
+
+        <text x="24" y="96" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">import <tspan fill="#FFFFFF">{ auth }</tspan></text>
+        <text x="24" y="122" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">  from <tspan fill="#00B8FF">'genzauth'</tspan></text>
+
+        <text x="24" y="176" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">const session =</text>
+        <text x="24" y="204" fill="#FFFFFF" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">  await auth.<tspan fill="#00B8FF">verify</tspan>(</text>
+        <text x="24" y="232" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">    req.headers</text>
+        <text x="24" y="260" fill="#FFFFFF" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">  );</text>
+
+        <!-- Verified status chip -->
+        <rect x="24" y="316" width="278" height="118" rx="16" fill="#0B0D12" stroke="#1E2430" stroke-width="1.5"/>
+        <circle cx="52" cy="354" r="9" fill="#34D399"/>
+        <text x="74" y="360" fill="#34D399" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" font-weight="700">200 OK · VERIFIED</text>
+        <text x="44" y="394" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13">role: "developer"</text>
+        <text x="44" y="418" fill="#A0A8B8" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="13">latency: 14ms</text>
+      </g>
+    </g>
+
+    <!-- Bottom floating pill badges -->
+    <g transform="translate(86, 1020)">
+      <rect width="166" height="44" rx="22" fill="#0B0D12" opacity="0.14"/>
+      <text x="83" y="28" text-anchor="middle" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">API KEYS</text>
+    </g>
+    <g transform="translate(268, 1020)">
+      <rect width="152" height="44" rx="22" fill="#0B0D12" opacity="0.14"/>
+      <text x="76" y="28" text-anchor="middle" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">JWT / 2FA</text>
+    </g>
+    <g transform="translate(436, 1020)">
+      <rect width="164" height="44" rx="22" fill="#0B0D12" opacity="0.14"/>
+      <text x="82" y="28" text-anchor="middle" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">FULL CTRL</text>
+    </g>
+
+    <!-- Signature footer -->
+    <text x="86" y="1142" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3">WON ORIGINALS</text>
+    <text x="1114" y="1142" text-anchor="end" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="2">02 / SOFTWARE</text>
+  </g>
+</svg>

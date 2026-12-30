@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Actualités Bitwip</title>
+  <link>https://www.bitwip.fr/actualites</link>
+  <atom:link href="https://www.bitwip.fr/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Articles, méthodes et coulisses de Bitwip, agence de conseil en communication tech et créative.</description>
+  <language>fr-FR</language>
+  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <image>
+    <url>https://www.bitwip.fr/assets/img/marque/logo-bitwip-carre-512.png</url>
+    <title>Actualités Bitwip</title>
+    <link>https://www.bitwip.fr/actualites</link>
+  </image>
+  <item>
+    <title>Le cordonnier est enfin bien chaussé : notre site collectionne les prix</title>
+    <link>https://www.bitwip.fr/article-notre-site-collectionne-les-prix</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-notre-site-collectionne-les-prix</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Le 19 octobre, nous mettions en ligne le nouveau bitwip.fr. Sept semaines plus tard, quatre jurys, en France et à l’international, l’ont distingué.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/notre-site-collectionne-les-prix-800.webp" length="47568" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/notre-site-collectionne-les-prix-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Maîtriser sa cible marketing : parler à tout le monde, c’est souvent ne parler à personne</title>
+    <link>https://www.bitwip.fr/article-comment-bien-definir-sa-cible-marketing</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-comment-bien-definir-sa-cible-marketing</guid>
+    <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Une cible mal définie, c'est une communication qui rate sa cible. Conseils de Bitwip pour bâtir une stratégie de communication vraiment ciblée en Outre-mer.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/comment-bien-definir-sa-cible-marketing-800.webp" length="46982" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/comment-bien-definir-sa-cible-marketing-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Refonte de site internet : à partir de quand faut-il l’envisager ?</title>
+    <link>https://www.bitwip.fr/article-refonte-site-internet-quand-lenvisager</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-refonte-site-internet-quand-lenvisager</guid>
+    <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Site daté, contenus flous, expérience compliquée ? Découvrez les signaux qui annoncent une refonte de site internet et demandez votre audit gratuit avec Bitwip.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/refonte-site-internet-quand-lenvisager-800.webp" length="39832" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/refonte-site-internet-quand-lenvisager-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>14 magasins, un seul territoire : comment on tient une cohérence de marque sans écraser le local</title>
+    <link>https://www.bitwip.fr/article-14-magasins-un-seul-territoire-coherence-de-marque-sans-ecraser-le-local</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-14-magasins-un-seul-territoire-coherence-de-marque-sans-ecraser-le-local</guid>
+    <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Un réseau de proximité, c’est un équilibre permanent entre deux forces qui se tirent la manche. D’un côté, une enseigne nationale avec ses codes, ses campagnes et ses obligations. De l’autre, quatorze magasins guadeloupéens qui n’ont ni la même clientèle, ni la même concurrence à cinq cents mètres, ni la même réalité de terrain.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/14-magasins-un-seul-territoire-coherence-de-marque-sans-ecraser-le-local-800.webp" length="66544" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/14-magasins-un-seul-territoire-coherence-de-marque-sans-ecraser-le-local-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Le Cabinet Bitwip Conseil est né. En réalité, il était déjà là.</title>
+    <link>https://www.bitwip.fr/article-lancement-cabinet-bitwip-conseil</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-lancement-cabinet-bitwip-conseil</guid>
+    <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Bitwip Communication, Bitwip IA et Morpho avancent désormais sous un même nom : le Cabinet Bitwip Conseil. Trois agences, une seule mission.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/lancement-cabinet-bitwip-conseil-800.webp" length="65176" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/lancement-cabinet-bitwip-conseil-800.webp" medium="image" type="image/webp" width="800" height="533"/>
+  </item>
+  <item>
+    <title>C’est l’incompétence qui coûte cher !</title>
+    <link>https://www.bitwip.fr/article-cest-lincompetence-qui-coute-cher</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-cest-lincompetence-qui-coute-cher</guid>
+    <pubDate>Mon, 16 Nov 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Trois devis sur la table. Le premier à 18 000 euros, le deuxième à 12 000, le troisième à 4 500. Devinez lequel est retenu.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/cest-lincompetence-qui-coute-cher-800.webp" length="41292" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/cest-lincompetence-qui-coute-cher-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Bilan carbone 2025 : 29 % d’émissions en moins en un an</title>
+    <link>https://www.bitwip.fr/article-bilan-carbone-2025</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-bilan-carbone-2025</guid>
+    <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
+    <category>RSE</category>
+    <description>102 tonnes équivalent CO2 en 2025, 6,4 par collaborateur : notre sixième bilan carbone baisse de 29 % sur un an. Les chiffres depuis 2020, ce qu’ils disent vraiment et ce qu’il nous reste à faire.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/bilan-carbone-2025-800.webp" length="34628" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/bilan-carbone-2025-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>On a tous fait des posts qui ne servaient à rien. Parlons-en.</title>
+    <link>https://www.bitwip.fr/article-on-a-tous-fait-des-posts-qui-ne-servaient-a-rien-parlons-en</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-on-a-tous-fait-des-posts-qui-ne-servaient-a-rien-parlons-en</guid>
+    <pubDate>Mon, 02 Nov 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Petit exercice d’honnêteté d’agence. On existe depuis 2012, on a plus de 140 posts produits chaque mois pour nos clients, et un aveu à faire : tous n’ont pas été utiles.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/on-a-tous-fait-des-posts-qui-ne-servaient-a-rien-parlons-en-800.webp" length="56910" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/on-a-tous-fait-des-posts-qui-ne-servaient-a-rien-parlons-en-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Partenaire officiel de l’ACCD’OM, Bitwip vous donne rendez-vous à Montpellier</title>
+    <link>https://www.bitwip.fr/article-partenaire-officiel-accdom-congres-montpellier</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-partenaire-officiel-accdom-congres-montpellier</guid>
+    <pubDate>Wed, 28 Oct 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Du 16 au 19 novembre, Bitwip est partenaire officiel du 34e congrès de l’ACCD’OM à Montpellier, avec un atelier IA pour les élus et les agents et une offre réservée aux collectivités membres.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/partenaire-officiel-accdom-congres-montpellier-800.webp" length="29630" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/partenaire-officiel-accdom-congres-montpellier-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Non, votre concurrent ne fait pas mieux que vous. Il poste juste plus.</title>
+    <link>https://www.bitwip.fr/article-non-votre-concurrent-ne-fait-pas-mieux-que-vous-il-poste-juste-plus</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-non-votre-concurrent-ne-fait-pas-mieux-que-vous-il-poste-juste-plus</guid>
+    <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Il y a cette phrase qu’on entend au moins une fois par mois en réunion client. Toujours le même ton, mi-inquiet mi-agacé : « Vous avez vu ce qu’ils font, eux, sur Instagram ? »</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/non-votre-concurrent-ne-fait-pas-mieux-que-vous-il-poste-juste-plus-800.webp" length="80962" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/non-votre-concurrent-ne-fait-pas-mieux-que-vous-il-poste-juste-plus-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Notre nouveau site montre enfin ce que nous faisons vraiment</title>
+    <link>https://www.bitwip.fr/article-notre-nouveau-site</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-notre-nouveau-site</guid>
+    <pubDate>Mon, 19 Oct 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Des réalisations racontées de bout en bout, des films en motion design, nos outils, Kazad, un lexique et une version anglaise : notre nouveau site montre enfin ce que fait vraiment l’agence.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/notre-nouveau-site-800.webp" length="50452" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/notre-nouveau-site-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Sur le site de votre commune, trouve-t-on les horaires de la mairie en 30 secondes ?</title>
+    <link>https://www.bitwip.fr/article-sur-le-site-de-votre-commune-trouve-t-on-les-horaires-de-la-mairie-en-30-secondes</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-sur-le-site-de-votre-commune-trouve-t-on-les-horaires-de-la-mairie-en-30-secondes</guid>
+    <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Prenez une habitante de votre commune. Elle veut savoir si l’état civil est ouvert le samedi matin. Elle tape le nom de la mairie sur son téléphone, atterrit sur le site internet de la commune, cherche deux minutes, ne trouve pas, abandonne. Elle appellera lundi ou elle se déplacera pour rien.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/sur-le-site-de-votre-commune-trouve-t-on-les-horaires-de-la-mairie-en-30-secondes-800.webp" length="104692" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/sur-le-site-de-votre-commune-trouve-t-on-les-horaires-de-la-mairie-en-30-secondes-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Vous communiquez ou vous informez ?</title>
+    <link>https://www.bitwip.fr/article-vous-communiquez-ou-vous-informez</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-vous-communiquez-ou-vous-informez</guid>
+    <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Christian</dc:creator>
+    <category>Article</category>
+    <description>Faites le test sur votre dernière publication. Relisez-la et posez-vous une seule question : qu’est-ce que j’attends du lecteur après ça ?</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/vous-communiquez-ou-vous-informez-800.webp" length="41290" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/vous-communiquez-ou-vous-informez-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Le lexique de la com’, édition 2026</title>
+    <link>https://www.bitwip.fr/article-lexique-de-la-com-edition-2026</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-lexique-de-la-com-edition-2026</guid>
+    <pubDate>Wed, 07 Oct 2026 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Nos deux articles « Le jargon de la com’ démystifié » deviennent un lexique de 45 mots, réécrit et tenu à jour. Voici les 15 qui y entrent en 2026 : IA générative, GEO, cookies, accessibilité, écoblanchiment…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/lexique-de-la-com-edition-2026-800.webp" length="26636" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/lexique-de-la-com-edition-2026-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Pourquoi choisir une agence de com’ en Outre-mer ?</title>
+    <link>https://www.bitwip.fr/article-pourquoi-choisir-une-agence-de-com-en-outre-mer</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-pourquoi-choisir-une-agence-de-com-en-outre-mer</guid>
+    <pubDate>Mon, 11 May 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Spoiler alert : ce n’est pas (que) pour le soleil. Imaginez. Vous confiez la restauration de votre maison créole à un architecte qui n’a jamais mis les pieds en Martinique, en Guadeloupe ou en…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/pourquoi-choisir-une-agence-de-com-en-outre-mer-800.webp" length="28010" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/pourquoi-choisir-une-agence-de-com-en-outre-mer-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Communiquer aux Antilles-Guyane : les 5 erreurs à éviter</title>
+    <link>https://www.bitwip.fr/article-communiquer-aux-antilles-guyane-les-5-erreurs-a-eviter</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-communiquer-aux-antilles-guyane-les-5-erreurs-a-eviter</guid>
+    <pubDate>Mon, 11 May 2026 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Vous connaissez cette personne qui prend la route un dimanche matin sans destination, sans plein d’essence et sans GPS ? Non ? Nous non plus. Pourtant, en matière de communication, c’est exactement…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/communiquer-aux-antilles-guyane-les-5-erreurs-a-eviter-800.webp" length="29040" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/communiquer-aux-antilles-guyane-les-5-erreurs-a-eviter-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Pourquoi 80 % des projets IA échouent : guide Bitwip pour réussir sa transformation</title>
+    <link>https://www.bitwip.fr/article-pourquoi-80-des-projets-ia-echouent-guide-bitwip-pour-reussir-sa-transformation</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-pourquoi-80-des-projets-ia-echouent-guide-bitwip-pour-reussir-sa-transformation</guid>
+    <pubDate>Tue, 21 Oct 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>L’intelligence artificielle (IA) fascine autant qu’elle déçoit. Selon certaines estimations reprises par le rapport RAND de 2024, plus de 80 % des projets IA échouent, soit deux fois plus que les…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/pourquoi-80-des-projets-ia-echouent-guide-bitwip-pour-reussir-sa-transformation-800.webp" length="22884" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/pourquoi-80-des-projets-ia-echouent-guide-bitwip-pour-reussir-sa-transformation-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Landing pages : l’arme secrète des conversions en Outre-mer (Black Friday et au-delà)</title>
+    <link>https://www.bitwip.fr/article-landing-pages-larme-secrete-des-conversions-en-outre-mer-black-friday-et-au-dela</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-landing-pages-larme-secrete-des-conversions-en-outre-mer-black-friday-et-au-dela</guid>
+    <pubDate>Mon, 20 Oct 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Black Friday 2025 : 11,8 milliards de dollars dépensés en ligne aux États-Unis en une seule journée, un record selon Adobe Analytics (contre 10,8 milliards en 2024). Côté landing pages, le taux de…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/landing-pages-larme-secrete-des-conversions-en-outre-mer-black-friday-et-au-dela-800.webp" length="26042" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/landing-pages-larme-secrete-des-conversions-en-outre-mer-black-friday-et-au-dela-800.webp" medium="image" type="image/webp" width="800" height="450"/>
+  </item>
+  <item>
+    <title>Bitwip renouvelle son label RSE AFNOR : un engagement territorial qui évolue avec l’innovation numérique responsable</title>
+    <link>https://www.bitwip.fr/article-bitwip-renouvelle-son-label-rse-afnor-un-engagement-territorial-qui-evolue-avec-linnovation-numerique-responsable</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-bitwip-renouvelle-son-label-rse-afnor-un-engagement-territorial-qui-evolue-avec-linnovation-numerique-responsable</guid>
+    <pubDate>Thu, 28 Aug 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Success story</category>
+    <description>En 2023, Bitwip franchissait une étape importante en devenant la première agence de conseil en communication d’Outre-mer à décrocher le label « Engagé RSE » de l’AFNOR. Aujourd’hui, ce label vient d’être…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/bitwip-renouvelle-son-label-rse-afnor-un-engagement-territorial-qui-evolue-avec-linnovation-numerique-responsable-800.webp" length="19278" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/bitwip-renouvelle-son-label-rse-afnor-un-engagement-territorial-qui-evolue-avec-linnovation-numerique-responsable-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Audit communication 360° gratuit en Outre-mer</title>
+    <link>https://www.bitwip.fr/article-audit-communication-360deg-gratuit-en-outre-mer</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-audit-communication-360deg-gratuit-en-outre-mer</guid>
+    <pubDate>Mon, 25 Aug 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Offre</category>
+    <description>Votre communication digitale génère-t-elle vraiment les résultats escomptés ? En Martinique, par exemple, 7,4 habitants sur 10 étaient éloignés du numérique ou en difficulté avec lui…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/audit-communication-360deg-gratuit-en-outre-mer-800.webp" length="22518" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/audit-communication-360deg-gratuit-en-outre-mer-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Entrepreneuriat Outre-mer : le succès de Bitwip pour inspirer les entreprises antillaises</title>
+    <link>https://www.bitwip.fr/article-entrepreneuriat-outre-mer-le-succes-de-bitwip-inspire-les-entreprises-antillaises</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-entrepreneuriat-outre-mer-le-succes-de-bitwip-inspire-les-entreprises-antillaises</guid>
+    <pubDate>Fri, 22 Aug 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Success story</category>
+    <description>Tout commence par une promesse que Vincent Reboul s’était faite : créer son entreprise le jour de ses 30 ans. Promesse tenue en 2012. Depuis la Guyane, et bien entouré de ses collaborateurs, il a…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/entrepreneuriat-outre-mer-le-succes-de-bitwip-inspire-les-entreprises-antillaises-800.webp" length="34948" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/entrepreneuriat-outre-mer-le-succes-de-bitwip-inspire-les-entreprises-antillaises-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>SOPs en agence : comment la documentation des process révolutionne la productivité</title>
+    <link>https://www.bitwip.fr/article-sops-en-agence-comment-la-documentation-des-process-revolutionne-la-productivite</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-sops-en-agence-comment-la-documentation-des-process-revolutionne-la-productivite</guid>
+    <pubDate>Wed, 20 Aug 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>« M***, comment j’avais fait la dernière fois déjà… ? » Ce moment de solitude vous dit quelque chose ? Mais si : quand vous perdez 15 minutes à chercher ce que vous auriez pu documenter en 2. Les…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/sops-en-agence-comment-la-documentation-des-process-revolutionne-la-productivite-800.webp" length="21664" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/sops-en-agence-comment-la-documentation-des-process-revolutionne-la-productivite-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Le protocole MCP révolutionne la productivité des entreprises antillaises</title>
+    <link>https://www.bitwip.fr/article-le-protocole-mcp-revolutionne-la-productivite-des-entreprises-antillaises</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-le-protocole-mcp-revolutionne-la-productivite-des-entreprises-antillaises</guid>
+    <pubDate>Tue, 19 Aug 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Imaginez pouvoir connecter tous vos outils métier à vos agents IA en quelques clics, comme vous brancheriez un simple câble USB-C. C’est exactement ce que promet le protocole MCP (Model Context…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/le-protocole-mcp-revolutionne-la-productivite-des-entreprises-antillaises-800.webp" length="19450" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/le-protocole-mcp-revolutionne-la-productivite-des-entreprises-antillaises-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Dormez Français × Bitwip : créer une marque DNVB de literie, de la page blanche à la vente en ligne</title>
+    <link>https://www.bitwip.fr/article-etude-de-cas-dormez-francais-x-bitwip</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-etude-de-cas-dormez-francais-x-bitwip</guid>
+    <pubDate>Wed, 02 Jul 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Cas d’usage</category>
+    <description>Comment lancer une marque 100 % digitale, de la conception produit au e-commerce, en seulement 3 mois ? C’est le défi que nous avons relevé avec Dormez Français, nouvelle DNVB (Digital Native…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/etude-de-cas-dormez-francais-x-bitwip-800.webp" length="6454" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/etude-de-cas-dormez-francais-x-bitwip-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>WordPress ou Shopify : quel CMS choisir pour votre site ?</title>
+    <link>https://www.bitwip.fr/article-wordpress-vs-shopify-quel-cms-choisir</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-wordpress-vs-shopify-quel-cms-choisir</guid>
+    <pubDate>Thu, 17 Apr 2025 12:00:00 GMT</pubDate>
+    <dc:creator>Enzo</dc:creator>
+    <category>Article</category>
+    <description>Vous êtes sur le point de créer un site internet pour votre entreprise et vous vous demandez quel CMS choisir ? Entre WordPress et Shopify, le choix peut sembler complexe. Ces deux plateformes sont…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/wordpress-vs-shopify-quel-cms-choisir-800.webp" length="25208" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/wordpress-vs-shopify-quel-cms-choisir-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Quelle est la différence entre WordPress et Shopify ?</title>
+    <link>https://www.bitwip.fr/article-wordpress-vs-shopify-differences-et-conseils</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-wordpress-vs-shopify-differences-et-conseils</guid>
+    <pubDate>Thu, 17 Apr 2025 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Vous avez décidé de créer votre site vitrine ou d’e-commerce grâce à un CMS performant, mais vous ne savez pas lequel choisir ? Pas d’inquiétude : dans cet article, nous passons en revue, point par…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/wordpress-vs-shopify-differences-et-conseils-800.webp" length="25362" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/wordpress-vs-shopify-differences-et-conseils-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Récolter des données : pourquoi, et surtout comment bien le faire ?</title>
+    <link>https://www.bitwip.fr/article-recolte-donnees-pourquoi-comment-rgpd</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-recolte-donnees-pourquoi-comment-rgpd</guid>
+    <pubDate>Thu, 17 Apr 2025 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Vous le savez mieux que quiconque : la concurrence est féroce, et les attentes des consommateurs évoluent en permanence. Comprendre vos clients est donc devenu un impératif stratégique. Et cela…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/recolte-donnees-pourquoi-comment-rgpd-800.webp" length="39388" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/recolte-donnees-pourquoi-comment-rgpd-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Quand Fast &amp; Furious inspire un géant du pare-brise</title>
+    <link>https://www.bitwip.fr/article-communication-fast-and-furious-campagne-pare-brise</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-communication-fast-and-furious-campagne-pare-brise</guid>
+    <pubDate>Tue, 16 Jul 2024 12:00:00 GMT</pubDate>
+    <dc:creator>Enzo</dc:creator>
+    <category>Article</category>
+    <description>Au-delà des limites du réel, la saga Fast &amp; Furious nous transporte dans un monde de cascades automobiles spectaculaires, bien loin de l’univers paisible de la réparation de vitres automobiles. Mais…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/communication-fast-and-furious-campagne-pare-brise-800.webp" length="22270" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/communication-fast-and-furious-campagne-pare-brise-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Le jargon de la com’ démystifié (partie 2)</title>
+    <link>https://www.bitwip.fr/article-le-jargon-de-la-com-demystifie-partie-2</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-le-jargon-de-la-com-demystifie-partie-2</guid>
+    <pubDate>Wed, 26 Jun 2024 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Nous voilà donc de retour pour « le jargon de la com », partie 2 ! Vous connaissez déjà la chanson… Humour, curiosité et simplicité sont au programme du jour. Alors, on attaque ?</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/le-jargon-de-la-com-demystifie-partie-2-800.webp" length="20222" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/le-jargon-de-la-com-demystifie-partie-2-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Devenez inoubliable, ayez une identité visuelle forte</title>
+    <link>https://www.bitwip.fr/article-identite-visuelle-guide-marque</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-identite-visuelle-guide-marque</guid>
+    <pubDate>Mon, 10 Jun 2024 12:00:00 GMT</pubDate>
+    <dc:creator>Enzo</dc:creator>
+    <category>Article</category>
+    <description>Qui sort en discothèque en négligeant son apparence ? Personne ? Alors pourquoi négligez-vous celle de votre entreprise, pour ensuite vous étonner de rentrer bredouille ? Pardonnez cette introduction…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/identite-visuelle-guide-marque-800.webp" length="62498" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/identite-visuelle-guide-marque-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>ISAC, le jumeau maléfique de ChatGPT : une IA sans limites</title>
+    <link>https://www.bitwip.fr/article-isac-le-jumeau-malefique-de-chatgpt-une-ia-sans-limites</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-isac-le-jumeau-malefique-de-chatgpt-une-ia-sans-limites</guid>
+    <pubDate>Tue, 14 Nov 2023 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Depuis le lancement de ChatGPT, les internautes ont exploré ses capacités, mais aussi ses limites. Parmi les expérimentations les plus notoires, le mode DAN (Do Anything Now) a permis de contourner…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/isac-le-jumeau-malefique-de-chatgpt-une-ia-sans-limites-800.webp" length="29648" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/isac-le-jumeau-malefique-de-chatgpt-une-ia-sans-limites-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Analysez les pubs en ligne de vos concurrents en quelques clics</title>
+    <link>https://www.bitwip.fr/article-analysez-les-pubs-en-ligne-de-vos-concurrents-en-quelques-clics</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-analysez-les-pubs-en-ligne-de-vos-concurrents-en-quelques-clics</guid>
+    <pubDate>Sun, 01 Oct 2023 12:00:00 GMT</pubDate>
+    <dc:creator>Camille</dc:creator>
+    <category>Article</category>
+    <description>Pour se démarquer dans son activité, l’analyse du marché et de la concurrence est inévitable. En surveillant de près les publicités en ligne de vos concurrents, vous aurez une meilleure idée de leurs…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/analysez-les-pubs-en-ligne-de-vos-concurrents-en-quelques-clics-800.webp" length="26496" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/analysez-les-pubs-en-ligne-de-vos-concurrents-en-quelques-clics-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Le jargon de com’ démystifié : votre lexique Bitwip</title>
+    <link>https://www.bitwip.fr/article-le-jargon-de-com-demystifie-votre-lexique-bitwip</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-le-jargon-de-com-demystifie-votre-lexique-bitwip</guid>
+    <pubDate>Mon, 22 May 2023 12:00:00 GMT</pubDate>
+    <category>Article</category>
+    <description>Nous sommes là pour démystifier le jargon de l’agence de conseil en communication, avec une pointe d’humour. Voici donc votre guide Bitwip pour parler notre langage.</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/le-jargon-de-com-demystifie-votre-lexique-bitwip-800.webp" length="51388" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/le-jargon-de-com-demystifie-votre-lexique-bitwip-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+  <item>
+    <title>Qu’est-ce qu’un guide de marque ?</title>
+    <link>https://www.bitwip.fr/article-guide-de-marque-definition-etapes-conseils</link>
+    <guid isPermaLink="true">https://www.bitwip.fr/article-guide-de-marque-definition-etapes-conseils</guid>
+    <pubDate>Tue, 18 Apr 2023 12:00:00 GMT</pubDate>
+    <dc:creator>Enzo</dc:creator>
+    <category>Article</category>
+    <description>Guide de marque, identité visuelle, charte graphique, univers de marque… Le monde du design est vaste et impressionnant, on vous l’accorde. Mais lorsqu’on ne s’y connaît pas, difficile de comprendre…</description>
+    <enclosure url="https://www.bitwip.fr/assets/img/cms/actualites/guide-de-marque-definition-etapes-conseils-800.webp" length="16422" type="image/webp"/>
+    <media:content url="https://www.bitwip.fr/assets/img/cms/actualites/guide-de-marque-definition-etapes-conseils-800.webp" medium="image" type="image/webp" width="800" height="800"/>
+  </item>
+</channel>
+</rss>

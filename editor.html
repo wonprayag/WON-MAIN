@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Site Editor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117;
+      --panel: #161922;
+      --panel-2: #1e2230;
+      --border: #2a3042;
+      --text: #e6e9f2;
+      --muted: #8b93a7;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; }
+    .app { display: grid; grid-template-rows: 44px 1fr; grid-template-columns: 240px 1fr 270px; height: 100vh; }
+
+    /* Top bar */
+    .topbar { grid-column: 1 / -1; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .group { display: flex; align-items: center; gap: 6px; }
+    select, input, textarea {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 5px; padding: 5px 7px; font-size: 11px; outline: none; width: 100%;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    button {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 5px; padding: 5px 10px; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover { background: #262b3d; border-color: #3a4259; }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { color: #fca5a5; border-color: #5b2626; }
+    button.danger:hover { background: #3b1919; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Sidebars */
+    .sidebar { background: var(--panel); overflow-y: auto; display: flex; flex-direction: column; }
+    .sidebar-left { border-right: 1px solid var(--border); }
+    .sidebar-right { border-left: 1px solid var(--border); }
+    .panel-header { padding: 10px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+
+    /* Layers */
+    .layers { padding: 6px; flex: 1; overflow-y: auto; }
+    .layer-item { padding: 4px 6px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+    .layer-item:hover { background: var(--panel-2); color: var(--text); }
+    .layer-item.selected { background: rgba(59, 130, 246, 0.22); color: #fff; }
+    .layer-tag { color: #60a5fa; font-family: ui-monospace, monospace; font-size: 11px; }
+    .layer-desc { overflow: hidden; text-overflow: ellipsis; opacity: 0.75; }
+
+    /* Canvas area */
+    .canvas-wrap { background: #0a0c10; background-image: radial-gradient(#1f2433 1px, transparent 1px); background-size: 20px 20px; display: flex; justify-content: center; align-items: flex-start; padding: 20px; overflow: auto; position: relative; }
+    .frame-shell { background: #fff; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55); overflow: hidden; transition: width 0.2s ease; height: calc(100vh - 84px); width: 100%; border: 1px solid var(--border); }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+
+    /* Inspector */
+    .inspector { padding: 10px 12px; display: flex; flex-direction: column; gap: 12px; }
+    .section { border-bottom: 1px solid var(--border); padding-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .section:last-child { border-bottom: none; }
+    .section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { color: var(--muted); font-size: 10px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .color-row { display: grid; grid-template-columns: 32px 1fr; gap: 6px; align-items: center; }
+    input[type="color"] { width: 32px; height: 26px; padding: 1px; cursor: pointer; background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; }
+    .empty { color: var(--muted); padding: 18px 12px; text-align: center; line-height: 1.5; }
+    .badge { font-family: ui-monospace, monospace; background: rgba(59,130,246,0.18); color: #93c5fd; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 7px; font-size: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 9999; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Visual Site Editor</span>
+        <select id="pageSelect" style="width: 170px; margin-left: 8px;" title="Select page"></select>
+      </div>
+
+      <div class="group" id="viewportGroup">
+        <button data-width="100%" class="active">Full</button>
+        <button data-width="1440px">Desktop</button>
+        <button data-width="768px">Tablet</button>
+        <button data-width="390px">Mobile</button>
+      </div>
+
+      <div class="group">
+        <button id="undoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
+        <button id="previewBtn" title="Toggle edit outlines">Preview</button>
+        <button id="downloadBtn" title="Download edited HTML">Export HTML</button>
+        <button id="saveBtn" class="primary" title="Save to disk (Ctrl+S)">Save to Disk</button>
+      </div>
+    </header>
+
+    <aside class="sidebar sidebar-left">
+      <div class="panel-header">
+        <span>Layers</span>
+        <button id="refreshLayersBtn" style="padding: 2px 6px;">↻</button>
+      </div>
+      <div class="layers" id="layersList"></div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="frame-shell" id="frameShell">
+        <iframe id="canvas" src="/index.html"></iframe>
+      </div>
+    </main>
+
+    <aside class="sidebar sidebar-right">
+      <div class="panel-header">
+        <span>Inspector</span>
+        <span id="selectedBadge" class="badge" style="display:none;"></span>
+      </div>
+      <div id="inspectorEmpty" class="empty">
+        Click any element on the canvas or in the Layers panel to edit its text, styles, colors, spacing, and layout.<br /><br />
+        Double-click text directly on the page to type inline.<br /><br />
+        Press <strong>Ctrl+S</strong> to save straight to disk.
+      </div>
+      <div id="inspector" class="inspector" style="display:none;">
+        <div class="section">
+          <div class="section-title">Content</div>
+          <div class="field" id="textField">
+            <label>Text</label>
+            <textarea id="propText" rows="2"></textarea>
+          </div>
+          <div class="field" id="hrefField" style="display:none;">
+            <label>Link URL (href)</label>
+            <input id="propHref" type="text" />
+          </div>
+          <div class="field" id="srcField" style="display:none;">
+            <label>Image Source (paste URL or upload)</label>
+            <input id="propSrc" type="text" placeholder="https://... or /assets/images/..." />
+            <button id="uploadImgBtn" type="button" class="btn" style="margin-top:6px;width:100%;justify-content:center;">Upload image file</button>
+            <input id="uploadImgInput" type="file" accept="image/*" hidden />
+          </div>
+          <div class="field" id="altField" style="display:none;">
+            <label>Alt Text</label>
+            <input id="propAlt" type="text" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Typography</div>
+          <div class="row2">
+            <div class="field">
+              <label>Font Size</label>
+              <input id="propFontSize" type="text" placeholder="16px" />
+            </div>
+            <div class="field">
+              <label>Font Weight</label>
+              <select id="propFontWeight">
+                <option value="">Default</option>
+                <option value="300">300 Light</option>
+                <option value="400">400 Normal</option>
+                <option value="500">500 Medium</option>
+                <option value="600">600 Semibold</option>
+                <option value="700">700 Bold</option>
+                <option value="800">800 ExtraBold</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Text Align</label>
+              <select id="propTextAlign">
+                <option value="">Default</option>
+                <option value="left">Left</option>
+                <option value="center">Center</option>
+                <option value="right">Right</option>
+                <option value="justify">Justify</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Line Height</label>
+              <input id="propLineHeight" type="text" placeholder="1.5" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Text Color</label>
+            <div class="color-row">
+              <input id="propColorPicker" type="color" />
+              <input id="propColor" type="text" placeholder="#000000" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Fill &amp; Border</div>
+          <div class="field">
+            <label>Background Color</label>
+            <div class="color-row">
+              <input id="propBgPicker" type="color" />
+              <input id="propBg" type="text" placeholder="transparent" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Radius</label>
+              <input id="propRadius" type="text" placeholder="8px" />
+            </div>
+            <div class="field">
+              <label>Opacity</label>
+              <input id="propOpacity" type="text" placeholder="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Border</label>
+            <input id="propBorder" type="text" placeholder="1px solid #ccc" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Layout &amp; Spacing</div>
+          <div class="row2">
+            <div class="field">
+              <label>Width</label>
+              <input id="propWidth" type="text" placeholder="auto" />
+            </div>
+            <div class="field">
+              <label>Height</label>
+              <input id="propHeight" type="text" placeholder="auto" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Padding</label>
+              <input id="propPadding" type="text" placeholder="12px 16px" />
+            </div>
+            <div class="field">
+              <label>Margin</label>
+              <input id="propMargin" type="text" placeholder="0" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Display</label>
+              <select id="propDisplay">
+                <option value="">Default</option>
+                <option value="block">block</option>
+                <option value="flex">flex</option>
+                <option value="inline-flex">inline-flex</option>
+                <option value="grid">grid</option>
+                <option value="inline-block">inline-block</option>
+                <option value="none">none</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Gap</label>
+              <input id="propGap" type="text" placeholder="12px" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Actions</div>
+          <div class="row2">
+            <button id="moveUpBtn">↑ Move Up</button>
+            <button id="moveDownBtn">↓ Move Down</button>
+          </div>
+          <div class="row2">
+            <button id="duplicateBtn">Duplicate</button>
+            <button id="deleteBtn" class="danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const frameShell = document.getElementById("frameShell");
+    const pageSelect = document.getElementById("pageSelect");
+    const layersList = document.getElementById("layersList");
+    const inspector = document.getElementById("inspector");
+    const inspectorEmpty = document.getElementById("inspectorEmpty");
+    const selectedBadge = document.getElementById("selectedBadge");
+    const toastEl = document.getElementById("toast");
+
+    let currentPage = "index.html";
+    let selectedEl = null;
+    let previewMode = false;
+    let undoStack = [];
+    let redoStack = [];
+    let hoveredEl = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function rgbToHex(rgb) {
+      const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/i.exec(rgb || "");
+      if (!m) return "#000000";
+      return "#" + [m[1], m[2], m[3]].map(n => Number(n).toString(16).padStart(2, "0")).join("");
+    }
+
+    function getCleanHtml() {
+      const doc = canvas.contentDocument;
+      if (!doc) return "";
+      const clone = doc.documentElement.cloneNode(true);
+      clone.querySelectorAll("[data-editor-injected]").forEach(el => el.remove());
+      clone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+      clone.querySelectorAll(".editor-hover, .editor-selected").forEach(el => {
+        el.classList.remove("editor-hover", "editor-selected");
+        if (!el.getAttribute("class")) el.removeAttribute("class");
+      });
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function pushUndo() {
+      const snap = canvas.contentDocument?.body?.innerHTML;
+      if (snap === undefined) return;
+      if (undoStack[undoStack.length - 1] !== snap) {
+        undoStack.push(snap);
+        if (undoStack.length > 50) undoStack.shift();
+        redoStack = [];
+        updateUndoButtons();
+      }
+    }
+
+    function updateUndoButtons() {
+      document.getElementById("undoBtn").disabled = undoStack.length <= 1;
+      document.getElementById("redoBtn").disabled = redoStack.length === 0;
+    }
+
+    function injectEditorStyles() {
+      const doc = canvas.contentDocument;
+      if (!doc || doc.querySelector("style[data-editor-injected]")) return;
+      const st = doc.createElement("style");
+      st.setAttribute("data-editor-injected", "1");
+      st.textContent = `
+        .editor-hover { outline: 2px dashed #00B8FF !important; outline-offset: -2px; cursor: pointer !important; }
+        .editor-selected { outline: 2px solid #00B8FF !important; outline-offset: -2px; }
+        body:not(.editor-preview) img { pointer-events: auto !important; cursor: pointer !important; }
+        body:not(.editor-preview) [data-bande-piste] { animation-play-state: paused !important; }
+      `;
+      doc.head.appendChild(st);
+    }
+
+    function buildLayers() {
+      const doc = canvas.contentDocument;
+      if (!doc?.body) return;
+      layersList.innerHTML = "";
+      function walk(el, depth) {
+        if (!el || el.nodeType !== 1) return;
+        const tag = el.tagName.toLowerCase();
+        if (tag === "script" || tag === "style" || el.hasAttribute("data-editor-injected")) return;
+        const row = document.createElement("div");
+        row.className = "layer-item" + (el === selectedEl ? " selected" : "");
+        row.style.paddingLeft = (6 + depth * 12) + "px";
+        const desc = el.id ? "#" + el.id : (el.className && typeof el.className === "string"
+          ? "." + el.className.replace(/editor-(hover|selected)/g, "").trim().split(/\s+/)[0]
+          : (el.childElementCount === 0 ? (el.textContent || "").trim().slice(0, 18) : ""));
+        row.innerHTML = '<span class="layer-tag">&lt;' + tag + '&gt;</span>' + (desc ? '<span class="layer-desc">' + desc.replace(/</g, "&lt;") + '</span>' : "");
+        row.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectElement(el);
+          el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        });
+        layersList.appendChild(row);
+        if (depth < 6) {
+          for (const child of el.children) walk(child, depth + 1);
+        }
+      }
+      walk(doc.body, 0);
+    }
+
+    function selectElement(el) {
+      if (selectedEl) selectedEl.classList.remove("editor-selected");
+      selectedEl = el;
+      if (!el) {
+        inspector.style.display = "none";
+        inspectorEmpty.style.display = "block";
+        selectedBadge.style.display = "none";
+        buildLayers();
+        return;
+      }
+      if (!previewMode) el.classList.add("editor-selected");
+      const tag = el.tagName.toLowerCase();
+      selectedBadge.textContent = "<" + tag + ">";
+      selectedBadge.style.display = "inline-block";
+      inspectorEmpty.style.display = "none";
+      inspector.style.display = "flex";
+
+      const cs = canvas.contentWindow.getComputedStyle(el);
+      const isDirectText = el.childElementCount === 0;
+      document.getElementById("textField").style.display = isDirectText ? "flex" : "none";
+      if (isDirectText) document.getElementById("propText").value = el.textContent || "";
+
+      document.getElementById("hrefField").style.display = tag === "a" ? "flex" : "none";
+      if (tag === "a") document.getElementById("propHref").value = el.getAttribute("href") || "";
+
+      const isImg = tag === "img";
+      const singleInnerImg = !isImg && el.querySelectorAll && el.querySelectorAll("img").length === 1 ? el.querySelector("img") : null;
+      window.__activeImgEl = isImg ? el : singleInnerImg;
+      const showImgFields = Boolean(window.__activeImgEl);
+      document.getElementById("srcField").style.display = showImgFields ? "flex" : "none";
+      document.getElementById("altField").style.display = showImgFields ? "flex" : "none";
+      if (showImgFields) {
+        document.getElementById("propSrc").value = window.__activeImgEl.getAttribute("src") || "";
+        document.getElementById("propAlt").value = window.__activeImgEl.getAttribute("alt") || "";
+      }
+
+      document.getElementById("propFontSize").value = el.style.fontSize || cs.fontSize || "";
+      document.getElementById("propFontWeight").value = el.style.fontWeight || "";
+      document.getElementById("propTextAlign").value = el.style.textAlign || "";
+      document.getElementById("propLineHeight").value = el.style.lineHeight || "";
+      document.getElementById("propColor").value = el.style.color || cs.color || "";
+      document.getElementById("propColorPicker").value = rgbToHex(cs.color);
+      document.getElementById("propBg").value = el.style.backgroundColor || cs.backgroundColor || "";
+      document.getElementById("propBgPicker").value = rgbToHex(cs.backgroundColor);
+      document.getElementById("propRadius").value = el.style.borderRadius || "";
+      document.getElementById("propOpacity").value = el.style.opacity || "";
+      document.getElementById("propBorder").value = el.style.border || "";
+      document.getElementById("propWidth").value = el.style.width || "";
+      document.getElementById("propHeight").value = el.style.height || "";
+      document.getElementById("propPadding").value = el.style.padding || "";
+      document.getElementById("propMargin").value = el.style.margin || "";
+      document.getElementById("propDisplay").value = el.style.display || "";
+      document.getElementById("propGap").value = el.style.gap || "";
+      buildLayers();
+    }
+
+    function bindCanvas() {
+      const doc = canvas.contentDocument;
+      if (!doc || !doc.body) return;
+      injectEditorStyles();
+      selectedEl = null;
+      undoStack = [doc.body.innerHTML];
+      redoStack = [];
+      updateUndoButtons();
+      buildLayers();
+
+      doc.body.addEventListener("mouseover", (e) => {
+        if (previewMode) return;
+        const target = e.target;
+        if (hoveredEl && hoveredEl !== target) hoveredEl.classList.remove("editor-hover");
+        hoveredEl = target;
+        if (target && target !== doc.body && target !== selectedEl) target.classList.add("editor-hover");
+      });
+      doc.body.addEventListener("mouseout", (e) => {
+        e.target?.classList?.remove("editor-hover");
+      });
+      doc.body.addEventListener("click", (e) => {
+        if (previewMode) return;
+        if (e.target.isContentEditable) return;
+        e.preventDefault();
+        e.stopPropagation();
+        let target = e.target;
+        // Direct hit-test fallback: find the exact <img> directly under the cursor
+        if (target && target.tagName !== "IMG") {
+          const x = e.clientX, y = e.clientY;
+          const imgs = doc.querySelectorAll("img");
+          for (const img of imgs) {
+            const r = img.getBoundingClientRect();
+            if (r.width > 8 && r.height > 8 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+              target = img;
+              break;
+            }
+          }
+        }
+        selectElement(target);
+      }, true);
+      doc.body.addEventListener("dblclick", (e) => {
+        if (previewMode) return;
+        const el = e.target;
+        if (el.childElementCount === 0 && el.tagName !== "IMG") {
+          e.preventDefault();
+          e.stopPropagation();
+          el.setAttribute("contenteditable", "true");
+          el.focus();
+          el.addEventListener("blur", () => {
+            el.removeAttribute("contenteditable");
+            pushUndo();
+            if (el === selectedEl) document.getElementById("propText").value = el.textContent || "";
+          }, { once: true });
+        }
+      }, true);
+    }
+
+    canvas.addEventListener("load", bindCanvas);
+
+    // Inspector bindings
+    function bindStyle(id, prop) {
+      document.getElementById(id).addEventListener("input", (e) => {
+        if (!selectedEl) return;
+        selectedEl.style[prop] = e.target.value;
+      });
+      document.getElementById(id).addEventListener("change", () => pushUndo());
+    }
+    bindStyle("propFontSize", "fontSize");
+    bindStyle("propFontWeight", "fontWeight");
+    bindStyle("propTextAlign", "textAlign");
+    bindStyle("propLineHeight", "lineHeight");
+    bindStyle("propColor", "color");
+    bindStyle("propBg", "backgroundColor");
+    bindStyle("propRadius", "borderRadius");
+    bindStyle("propOpacity", "opacity");
+    bindStyle("propBorder", "border");
+    bindStyle("propWidth", "width");
+    bindStyle("propHeight", "height");
+    bindStyle("propPadding", "padding");
+    bindStyle("propMargin", "margin");
+    bindStyle("propDisplay", "display");
+    bindStyle("propGap", "gap");
+
+    document.getElementById("propColorPicker").addEventListener("input", (e) => {
+      if (!selectedEl) return;
+      selectedEl.style.color = e.target.value;
+      document.getElementById("propColor").value = e.target.value;
+    });
+    document.getElementById("propBgPicker").addEventListener("input", (e) => {
+      if (!selectedEl) return;
+      selectedEl.style.backgroundColor = e.target.value;
+      document.getElementById("propBg").value = e.target.value;
+    });
+    document.getElementById("propText").addEventListener("input", (e) => {
+      if (!selectedEl) return;
+      selectedEl.textContent = e.target.value;
+    });
+    document.getElementById("propText").addEventListener("change", () => pushUndo());
+    document.getElementById("propHref").addEventListener("input", (e) => {
+      if (selectedEl) selectedEl.setAttribute("href", e.target.value);
+    });
+    function applyImageSrc(el, newSrc) {
+      if (!el) return;
+      // Update ONLY this single image element (never overwrite other places on the site)
+      el.setAttribute("src", newSrc);
+      el.removeAttribute("srcset");
+      el.removeAttribute("data-src");
+      el.removeAttribute("data-srcset");
+      el.removeAttribute("data-lazy-srcset");
+    }
+    document.getElementById("propSrc").addEventListener("input", (e) => {
+      const target = window.__activeImgEl || selectedEl;
+      if (target) applyImageSrc(target, e.target.value);
+    });
+    document.getElementById("propSrc").addEventListener("change", () => pushUndo());
+    document.getElementById("uploadImgBtn").addEventListener("click", () => {
+      const target = window.__activeImgEl;
+      if (!target) return showToast("Select an image first");
+      document.getElementById("uploadImgInput").click();
+    });
+    document.getElementById("uploadImgInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const target = window.__activeImgEl;
+      if (!file || !target) return;
+      if (!file.type.startsWith("image/")) return showToast("Choose an image file");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          showToast("Uploading image...");
+          const res = await fetch("/api/upload-poster", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Sign in at /admin.html first");
+          applyImageSrc(target, data.url);
+          document.getElementById("propSrc").value = data.url;
+          pushUndo();
+          showToast("Image replaced — click Save!");
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("propAlt").addEventListener("input", (e) => {
+      const target = window.__activeImgEl || selectedEl;
+      if (target) target.setAttribute("alt", e.target.value);
+    });
+
+    // Actions
+    document.getElementById("duplicateBtn").addEventListener("click", () => {
+      if (!selectedEl || !selectedEl.parentNode) return;
+      const clone = selectedEl.cloneNode(true);
+      clone.classList.remove("editor-selected", "editor-hover");
+      selectedEl.parentNode.insertBefore(clone, selectedEl.nextSibling);
+      pushUndo();
+      selectElement(clone);
+      showToast("Duplicated element");
+    });
+    document.getElementById("deleteBtn").addEventListener("click", () => {
+      if (!selectedEl || selectedEl === canvas.contentDocument.body) return;
+      const parent = selectedEl.parentNode;
+      selectedEl.remove();
+      pushUndo();
+      selectElement(parent !== canvas.contentDocument.body ? parent : null);
+      showToast("Deleted element");
+    });
+    document.getElementById("moveUpBtn").addEventListener("click", () => {
+      if (selectedEl?.previousElementSibling) {
+        selectedEl.parentNode.insertBefore(selectedEl, selectedEl.previousElementSibling);
+        pushUndo();
+        buildLayers();
+      }
+    });
+    document.getElementById("moveDownBtn").addEventListener("click", () => {
+      if (selectedEl?.nextElementSibling) {
+        selectedEl.parentNode.insertBefore(selectedEl.nextElementSibling, selectedEl);
+        pushUndo();
+        buildLayers();
+      }
+    });
+
+    // Undo / Redo
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if (undoStack.length <= 1) return;
+      const cur = undoStack.pop();
+      redoStack.push(cur);
+      canvas.contentDocument.body.innerHTML = undoStack[undoStack.length - 1];
+      selectElement(null);
+      updateUndoButtons();
+    });
+    document.getElementById("redoBtn").addEventListener("click", () => {
+      if (redoStack.length === 0) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      canvas.contentDocument.body.innerHTML = next;
+      selectElement(null);
+      updateUndoButtons();
+    });
+
+    // Viewport switcher
+    document.querySelectorAll("#viewportGroup button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#viewportGroup button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        frameShell.style.width = btn.dataset.width;
+      });
+    });
+
+    // Preview toggle
+    document.getElementById("previewBtn").addEventListener("click", (e) => {
+      previewMode = !previewMode;
+      e.target.classList.toggle("active", previewMode);
+      if (selectedEl) selectedEl.classList.toggle("editor-selected", !previewMode);
+      if (hoveredEl) hoveredEl.classList.remove("editor-hover");
+      showToast(previewMode ? "Preview mode" : "Edit mode");
+    });
+
+    document.getElementById("refreshLayersBtn").addEventListener("click", buildLayers);
+
+    // Save to disk
+    async function saveToDisk() {
+      const html = getCleanHtml();
+      try {
+        const res = await fetch("/__editor/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ file: currentPage, html }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        showToast("✓ Saved " + currentPage + " to disk");
+      } catch (err) {
+        showToast("✗ Save failed: " + err.message);
+      }
+    }
+    document.getElementById("saveBtn").addEventListener("click", saveToDisk);
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const blob = new Blob([getCleanHtml()], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = currentPage.split("/").pop() || "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveToDisk();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        document.getElementById("undoBtn").click();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        document.getElementById("redoBtn").click();
+      }
+    });
+
+    // Load available HTML pages
+    fetch("/__editor/pages")
+      .then(r => r.json())
+      .then(data => {
+        const pages = Array.isArray(data.pages) && data.pages.length ? data.pages : ["index.html"];
+        pageSelect.innerHTML = pages.map(p => '<option value="' + p + '">' + p + '</option>').join("");
+        pageSelect.value = pages.includes("index.html") ? "index.html" : pages[0];
+        currentPage = pageSelect.value;
+        canvas.src = "/" + currentPage;
+      })
+      .catch(() => {
+        pageSelect.innerHTML = '<option value="index.html">index.html</option>';
+      });
+
+    pageSelect.addEventListener("change", () => {
+      currentPage = pageSelect.value;
+      canvas.src = "/" + currentPage;
+    });
+  </script>
+</body>
+</html>

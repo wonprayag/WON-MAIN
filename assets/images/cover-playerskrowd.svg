@@ -1,0 +1,104 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="pkClip">
+      <rect width="1200" height="1200"/>
+    </clipPath>
+    <linearGradient id="pkBg" x1="0" y1="0" x2="1200" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171C28"/>
+      <stop offset="100%" stop-color="#0E121A"/>
+    </linearGradient>
+    <filter id="pkShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#pkClip)">
+    <!-- Elevated Obsidian canvas (#171C28) with crisp border contrast -->
+    <rect width="1200" height="1200" fill="url(#pkBg)"/>
+    <rect x="2" y="2" width="1196" height="1196" stroke="#2B3447" stroke-width="4"/>
+
+    <!-- Bold diagonal geometric stripes (subtle esports broadcast style) -->
+    <g transform="rotate(-18 600 600)" opacity="0.06">
+      <rect x="-200" y="180" width="1600" height="58" fill="#FFFFFF"/>
+      <rect x="-200" y="290" width="1600" height="24" fill="#00B8FF"/>
+      <rect x="-200" y="920" width="1600" height="72" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Soft glow behind match card -->
+    <circle cx="920" cy="400" r="280" fill="#00B8FF" opacity="0.12"/>
+    <circle cx="240" cy="860" r="240" fill="#BCA8D1" opacity="0.10"/>
+
+    <!-- Top eyebrow -->
+    <g transform="translate(86, 86)">
+      <rect width="196" height="44" rx="22" fill="#00B8FF"/>
+      <circle cx="24" cy="22" r="5" fill="#0B0D12"/>
+      <text x="40" y="28" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="2">GAMING</text>
+    </g>
+    <text x="1114" y="114" text-anchor="end" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">PLATFORM</text>
+
+    <!-- Bold title -->
+    <text x="86" y="246" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-4">PlayersKrowd</text>
+    <text x="88" y="296" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="500">Competitive lobbies, squads &amp; tournaments</text>
+
+    <!-- Match Lobby / Versus Card Mockup -->
+    <g transform="translate(86, 376)" filter="url(#pkShadow)">
+      <rect width="1028" height="390" rx="28" fill="#0B0D12" stroke="#262F42" stroke-width="2"/>
+
+      <!-- Live indicator header -->
+      <rect x="34" y="30" width="112" height="34" rx="17" fill="#FF4D6A" opacity="0.18"/>
+      <circle cx="56" cy="47" r="6" fill="#FF4D6A"/>
+      <text x="72" y="53" fill="#FF8DA1" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">LIVE</text>
+      <text x="166" y="53" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600">FINALS · BEST OF 3</text>
+      <text x="994" y="53" text-anchor="end" fill="#00B8FF" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15" font-weight="700">12,480 WATCHING</text>
+
+      <!-- Left Team -->
+      <g transform="translate(86, 120)">
+        <rect width="144" height="144" rx="34" fill="#171C28" stroke="#00B8FF" stroke-width="3"/>
+        <path d="M72 34L104 98H84L72 72L60 98H40L72 34Z" fill="#00B8FF"/>
+        <text x="72" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1">APEX</text>
+      </g>
+
+      <!-- Center Score -->
+      <g transform="translate(514, 192)">
+        <text x="-84" y="20" text-anchor="middle" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="800">2</text>
+        <text x="0" y="14" text-anchor="middle" fill="#00B8FF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="800">VS</text>
+        <text x="84" y="20" text-anchor="middle" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="800">1</text>
+        <rect x="-132" y="54" width="264" height="8" rx="4" fill="#1E2430"/>
+        <rect x="-132" y="54" width="176" height="8" rx="4" fill="#00B8FF"/>
+      </g>
+
+      <!-- Right Team -->
+      <g transform="translate(798, 120)">
+        <rect width="144" height="144" rx="34" fill="#171C28" stroke="#2B3447" stroke-width="2"/>
+        <polygon points="72,34 110,72 72,110 34,72" fill="#BCA8D1"/>
+        <text x="72" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1">NOVA</text>
+      </g>
+    </g>
+
+    <!-- Bottom 3 Feature Tiles -->
+    <g transform="translate(86, 804)">
+      <rect width="322" height="218" rx="24" fill="#F5F7FA"/>
+      <text x="32" y="58" fill="#5B6472" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">SQUADS</text>
+      <text x="32" y="132" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="800">2.4K+</text>
+      <text x="32" y="176" fill="#5B6472" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="500">Active player rosters</text>
+    </g>
+
+    <g transform="translate(439, 804)">
+      <rect width="322" height="218" rx="24" fill="#00B8FF"/>
+      <text x="32" y="58" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">BRACKETS</text>
+      <text x="32" y="132" fill="#0B0D12" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">LIVE</text>
+      <text x="32" y="176" fill="#0B0D12" opacity="0.78" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600">Instant match updates</text>
+    </g>
+
+    <g transform="translate(792, 804)">
+      <rect width="322" height="218" rx="24" fill="#0B0D12" stroke="#2B3447" stroke-width="2"/>
+      <text x="32" y="58" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6">DISCOVERY</text>
+      <text x="32" y="132" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="800">GLOBAL</text>
+      <text x="32" y="176" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="500">Built for communities</text>
+    </g>
+
+    <!-- Signature footer -->
+    <text x="86" y="1142" fill="#A0A8B8" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">WON ORIGINALS</text>
+    <text x="1114" y="1142" text-anchor="end" fill="#FFFFFF" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">03 / GAMING</text>
+  </g>
+</svg>

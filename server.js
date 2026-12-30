@@ -731,6 +731,19 @@ const server = http.createServer(async (req, res) => {
     }
     if (stat && stat.isFile()) return serveFile(filePath, req, res);
 
+    // Case-insensitive fallback for /assets/* on Linux hosts (e.g. Render)
+    if (safePath.startsWith(path.sep + "assets" + path.sep) || safePath.startsWith("assets" + path.sep)) {
+      const dir = path.dirname(filePath);
+      const baseLower = path.basename(filePath).toLowerCase();
+      if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
+        const match = fs.readdirSync(dir).find((f) => f.toLowerCase() === baseLower);
+        if (match) {
+          const matchedPath = path.join(dir, match);
+          if (fs.statSync(matchedPath).isFile()) return serveFile(matchedPath, req, res);
+        }
+      }
+    }
+
     // Only apply SPA fallback for extensionless HTML navigation requests.
     // Missing .js/.css/.glb/.wasm/.png assets MUST return 404 (not index.html!)
     const ext = path.extname(safePath);

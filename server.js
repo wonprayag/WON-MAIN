@@ -11,6 +11,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 const { exec } = require("child_process");
 const projectsStore = require("./store");
 const siteEditor = require("./site-editor-api");
@@ -153,16 +154,124 @@ const MIME = {
   ".zip":  "application/zip",
 };
 
+const COMPRESSIBLE_EXT = new Set([
+  ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".json", ".geojson",
+  ".webmanifest", ".svg", ".xml", ".txt", ".vtt", ".csv"
+]);
+
+function makeEtag(stat) {
+  return `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+}
+
+function getCacheControl(filePath, ext) {
+  const norm = filePath.replace(/\\/g, "/");
+  if (ext === ".html" || ext === ".htm") return "no-cache";
+  if (norm.includes("/assets/fonts/")) return "public, max-age=2592000, immutable";
+  if (norm.includes("/assets/images/") || norm.includes("/assets/media/")) {
+    return "public, max-age=604800, stale-while-revalidate=86400";
+  }
+  if (norm.includes("/assets/css/") || norm.includes("/assets/js/")) {
+    return "public, max-age=3600, stale-while-revalidate=86400";
+  }
+  return "public, max-age=3600";
+}
+
+function pickEncoding(req) {
+  const ae = String(req.headers["accept-encoding"] || "");
+  if (/\bbr\b/.test(ae)) return "br";
+  if (/\bgzip\b/.test(ae)) return "gzip";
+  return "";
+}
+
+function sendCompressedText(req, res, status, contentType, body, cacheControl = "no-cache", etag = "") {
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(body, "utf-8");
+  const headers = {
+    "Content-Type": contentType,
+    "Cache-Control": cacheControl,
+    "Vary": "Accept-Encoding",
+  };
+  if (etag) {
+    headers["ETag"] = etag;
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers);
+      return res.end();
+    }
+  }
+  const enc = buf.length >= 1024 ? pickEncoding(req) : "";
+  if (enc === "br") {
+    headers["Content-Encoding"] = "br";
+    return zlib.brotliCompress(buf, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+    }, (err, out) => {
+      if (err) {
+        delete headers["Content-Encoding"];
+        headers["Content-Length"] = buf.length;
+        res.writeHead(status, headers);
+        return res.end(buf);
+      }
+      headers["Content-Length"] = out.length;
+      res.writeHead(status, headers);
+      res.end(out);
+    });
+  }
+  if (enc === "gzip") {
+    headers["Content-Encoding"] = "gzip";
+    return zlib.gzip(buf, { level: 6 }, (err, out) => {
+      if (err) {
+        delete headers["Content-Encoding"];
+        headers["Content-Length"] = buf.length;
+        res.writeHead(status, headers);
+        return res.end(buf);
+      }
+      headers["Content-Length"] = out.length;
+      res.writeHead(status, headers);
+      res.end(out);
+    });
+  }
+  headers["Content-Length"] = buf.length;
+  res.writeHead(status, headers);
+  res.end(buf);
+}
+
 function serveFile(filePath, req, res) {
-  const ext = path.extname(filePath).toLowerCase();
+  let targetPath = filePath;
+  let ext = path.extname(targetPath).toLowerCase();
+  const acceptsWebp = String(req.headers.accept || "").includes("image/webp");
+  let varyAccept = false;
+
+  // Automatically serve optimized .webp sibling when browser supports WebP
+  if (acceptsWebp && (ext === ".png" || ext === ".jpg" || ext === ".jpeg")) {
+    varyAccept = true;
+    const webpPath = targetPath.slice(0, -ext.length) + ".webp";
+    try {
+      if (fs.existsSync(webpPath)) {
+        const origStat = fs.statSync(targetPath);
+        const webpStat = fs.statSync(webpPath);
+        if (webpStat.isFile() && webpStat.size > 0 && webpStat.size < origStat.size) {
+          targetPath = webpPath;
+          ext = ".webp";
+        }
+      }
+    } catch (_) {}
+  }
+
   const mime = MIME[ext] || "application/octet-stream";
-  const stat = fs.statSync(filePath);
+  const stat = fs.statSync(targetPath);
+  const etag = makeEtag(stat);
+  const cacheControl = getCacheControl(targetPath, ext);
   const headers = {
     "Content-Type": mime,
     "Accept-Ranges": "bytes",
-    "Cache-Control": "no-cache",
+    "Cache-Control": cacheControl,
+    "ETag": etag,
     "Access-Control-Allow-Origin": "*",
   };
+  if (varyAccept) headers["Vary"] = "Accept";
+
+  if (!req.headers.range && req.headers["if-none-match"] === etag) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
 
   const range = req.headers.range;
   if (range) {
@@ -179,12 +288,27 @@ function serveFile(filePath, req, res) {
         "Content-Range": "bytes " + start + "-" + end + "/" + stat.size,
         "Content-Length": end - start + 1,
       });
-      return fs.createReadStream(filePath, { start, end }).pipe(res);
+      return fs.createReadStream(targetPath, { start, end }).pipe(res);
+    }
+  }
+
+  // Compress text assets (CSS, JS, SVG, HTML, JSON) with Brotli/Gzip
+  if (COMPRESSIBLE_EXT.has(ext) && stat.size >= 1024 && stat.size <= 5 * 1024 * 1024) {
+    const enc = pickEncoding(req);
+    if (enc) {
+      headers["Vary"] = headers["Vary"] ? headers["Vary"] + ", Accept-Encoding" : "Accept-Encoding";
+      headers["Content-Encoding"] = enc;
+      res.writeHead(200, headers);
+      const stream = fs.createReadStream(targetPath);
+      const compressor = enc === "br"
+        ? zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } })
+        : zlib.createGzip({ level: 6 });
+      return stream.pipe(compressor).pipe(res);
     }
   }
 
   res.writeHead(200, { ...headers, "Content-Length": stat.size });
-  fs.createReadStream(filePath).pipe(res);
+  fs.createReadStream(targetPath).pipe(res);
 }
 
 function listHtmlPages(dir, baseDir) {
@@ -642,11 +766,9 @@ const server = http.createServer(async (req, res) => {
     html = html.replace(/href="\/_admin\.html"/g, 'href="/admin"');
     html = html.replace(/href="\/_editor\.html"/g, 'href="/editor"');
 
-    res.writeHead(status, {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-cache",
-    });
-    return res.end(html);
+    const st = fs.statSync(htmlFilePath);
+    const etag = makeEtag(st);
+    return sendCompressedText(req, res, status, "text/html; charset=utf-8", html, "no-cache", etag);
   }
 
   // Hide .html on admin & editor (301 redirect old URLs)

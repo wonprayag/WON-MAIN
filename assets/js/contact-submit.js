@@ -1,13 +1,13 @@
 /**
  * Intercepts contact form submit and lets the user choose between:
- *  1) Send using Email (mailto:hello@wonoriginals.com)
+ *  1) Send using Email (mailto:weownwon@gmail.com)
  *  2) Send via WhatsApp (https://wa.me/917206436708)
  *
  * Pre-fills a clean, professional message with every field filled by the user.
  * After clicking either option: shows a "Redirect successful" confirmation and clears the form.
  */
 (function () {
-  var TARGET_EMAIL = "hello@wonoriginals.com";
+  var TARGET_EMAIL = "weownwon@gmail.com";
   var TARGET_WHATSAPP = "917206436708";
 
   function collectFormData(form) {

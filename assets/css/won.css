@@ -11493,3 +11493,25 @@ html:not(.has-curseur) .pied__logo [data-toupie]:active {
     transition: none;
   }
 }
+
+/* Global fix: eliminate misaligned floating corner cutouts & 1px section seams */
+html:root:root .jonction__coin,
+html:root:root .jonction__ombre {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transform: scale(0) !important;
+}
+html:root:root main > [data-jonction-video],
+html:root:root main > [data-jonction="feuille"] {
+  animation: none !important;
+  border-radius: 0 !important;
+}
+html:root:root .jonction {
+  height: 0 !important;
+  overflow: visible !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
